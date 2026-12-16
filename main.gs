@@ -18,7 +18,7 @@
  *                    - This script's functionality is based very specifically on the formatting of Jess' update emails, so if that format changes, this script is most definitely going to break.
  *                    
  * @author         shaseth
- * @version        v1.4.0
+ * @version        v1.4.1
  */
 
 const globals = PropertiesService.getScriptProperties();
@@ -470,8 +470,7 @@ function upsertStudentRow(student) {
     Logger.log(`APPENDED new row for ${student.firstName} ${student.lastName}`);
 
     // Highlight/border if specified
-    const newRowIndex = sheet.getLastRow();
-    const newRowRange = sheet.getRange(newRowIndex, 1, 1, newRowData.length);
+    const newRowRange = sheet.getRange(sheet.getLastRow(), 1, 1, newRowData.length);
     if (highlightRows) {
       newRowRange.setBackground(highlightColor); // Light Red 3
       Logger.log(`HIGHLIGHTED row for ${student.firstName} ${student.lastName}`);

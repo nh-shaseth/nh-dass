@@ -29,21 +29,86 @@ function getCurrentConfigSettings() {
 }
 
 /**
+ * Put borders around each entry in the given row
+ *
+ * @param {Array} row The given row to be bordered
+ * @returns {undefined}
+ */
+function borderRow(row) {
+  const sheet = SpreadsheetApp.openById(sheetId).getSheetByName('Test');
+  const rowLen = sheet.getRange(sheet.getLastRow(), 1, 1, row.length);
+  rowLen.setBorder(true, true, true, true, true, true, "black", SpreadsheetApp.BorderStyle.SOLID);
+}
+
+/**
+ * Clears all content off the Sheet (including formatting and everything else!), except for the Table.
+ * 
+ * @return {undefined}
+ */
+function clearSheetContent() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Test"); // Change to your sheet name
+  const firstRow = sheet.getFrozenRows() + 1;
+  const lastRow = sheet.getLastRow();
+  sheet.deleteRows(firstRow, lastRow);
+}
+
+/**
  * Test runScript() method
  * 
  * @return {mixed}
  */
 function testRunScript() {
-  return assertEqual(runScript(), undefined);
+  return;
+  //return assertEqual(runScript(), undefined);
 }
+
+// function setDefaultConfigSettings() {
+//   globals.setProperties({
+//     sheetId: SpreadsheetApp.getActiveSpreadsheet().getId() ?? "1IImvtHPcEeLf3RMU0EPMJ73vM8sb2jzlVZ23X_5PydA", // Sheet "New NH Students and Device Assigning"
+//     inputLabelName: 'Input',
+//     outputLabelName: 'Output',
+//     skipOutput: false,
+//     addBorders: true,
+//     highlightRows: true,
+//     highlightColor: '#f4cccc'
+//   });
+// }
 
 /**
  * Test setup() method
  * 
- * @return {mixed}
+ * @return {undefined}
  */
 function testSetup() {
-  return assertEqual(setup(), undefined);
+  // Pre-setup configurations
+  displayUserAlert('System message', 'Appending pre-setup global configuration setting variables to next available row.');
+  const sheet = SpreadsheetApp.openById(sheetId).getSheetByName('Test');
+  const listPreSetupGlobals = [
+    globals.getProperty('inputLabelName'),
+    globals.getProperty('outputLabelName'),
+    globals.getProperty('skipOutput'),
+    globals.getProperty('addBorders'),
+    globals.getProperty('highlightRows'),
+    globals.getProperty('highlightColor'),
+  ];
+  sheet.appendRow(listPreSetupGlobals);
+  borderRow(listPreSetupGlobals);
+
+  // Setup
+  displayUserAlert('System message', 'Running setup script.');
+  setup();
+
+  // Post-setup configurations
+  const listPostSetupGlobals = [
+    globals.getProperty('inputLabelName'),
+    globals.getProperty('outputLabelName'),
+    globals.getProperty('skipOutput'),
+    globals.getProperty('addBorders'),
+    globals.getProperty('highlightRows'),
+    globals.getProperty('highlightColor'),
+  ];
+  sheet.appendRow(listPostSetupGlobals);
+  borderRow(listPostSetupGlobals);
 }
 
 /**

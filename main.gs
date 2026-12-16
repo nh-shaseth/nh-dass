@@ -18,7 +18,7 @@
  *                    - This script's functionality is based very specifically on the formatting of Jess' update emails, so if that format changes, this script is most definitely going to break.
  *                    
  * @author         shaseth
- * @version        v1.4.0
+ * @version        v1.4.1
  */
 
 const globals = PropertiesService.getScriptProperties();
@@ -98,9 +98,9 @@ function promptUserConfigSettings() {
     'Skip Output',
     'Choose whether you want to skip the output label being assigned to the email; i.e. "Yes" will make the email stay in the input label box and not be assigned the output label',
     buttons.YES_NO
-  );
+  ).toString().toLowerCase();
 
-  if (skipOutputChoice === buttons.YES) {
+  if (skipOutputChoice === 'yes') {
     globals.setProperty('skipOutput', true);
   } else {
     globals.setProperty('skipOutput', false);
@@ -112,9 +112,9 @@ function promptUserConfigSettings() {
     'Add Borders',
     'Choose wheter you want to add borders around each entry (First Name, Last Name, Grade, etc.) or keep them with no borders (default setting in Sheets)',
     buttons.YES_NO
-  );
+  ).toString().toLowerCase();
 
-  if (addBordersChoice === buttons.NO) {
+  if (addBordersChoice === 'no') {
     globals.setProperty('addBorders', false);
   } else {
     globals.setProperty('addBorders', true);
@@ -126,9 +126,9 @@ function promptUserConfigSettings() {
     'Highlight Rows',
     'Choose whether you want entries to be highlighted when they are appended onto the sheet',
     buttons.YES_NO
-  );
+  ).toString().toLowerCase();
 
-  if (highlightRowsChoice === buttons.NO) {
+  if (highlightRowsChoice === 'no') {
     globals.setProperty('highlightRows', false);
   } else {
     globals.setProperty('highlightRows', true);
@@ -470,8 +470,7 @@ function upsertStudentRow(student) {
     Logger.log(`APPENDED new row for ${student.firstName} ${student.lastName}`);
 
     // Highlight/border if specified
-    const newRowIndex = sheet.getLastRow();
-    const newRowRange = sheet.getRange(newRowIndex, 1, 1, newRowData.length);
+    const newRowRange = sheet.getRange(sheet.getLastRow(), 1, 1, newRowData.length);
     if (highlightRows) {
       newRowRange.setBackground(highlightColor); // Light Red 3
       Logger.log(`HIGHLIGHTED row for ${student.firstName} ${student.lastName}`);

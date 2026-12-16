@@ -41,6 +41,18 @@ function borderRow(row) {
 }
 
 /**
+ * Clears all content off the Sheet (including formatting and everything else!), except for the Table.
+ * 
+ * @return {undefined}
+ */
+function clearSheetContent() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Test"); // Change to your sheet name
+  const firstRow = sheet.getFrozenRows() + 1;
+  const lastRow = sheet.getLastRow();
+  sheet.deleteRows(firstRow, lastRow);
+}
+
+/**
  * Test runScript() method
  * 
  * @return {mixed}

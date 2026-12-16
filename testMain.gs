@@ -98,7 +98,6 @@ function testSetup() {
   setup();
 
   // Post-setup configurations
-  displayUserAlert('System message', 'Setup completed. Appending post-setup global configuration setting variables to next available row.');
   const listPostSetupGlobals = [
     globals.getProperty('inputLabelName'),
     globals.getProperty('outputLabelName'),
@@ -109,7 +108,6 @@ function testSetup() {
   ];
   sheet.appendRow(listPostSetupGlobals);
   borderRow(listPostSetupGlobals);
-  displayUserAlert('System message', 'Test complete.');
 }
 
 /**

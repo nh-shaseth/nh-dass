@@ -352,7 +352,6 @@ function parseSection(sectionText, action) {
   const startDateMatches    = [...sectionText.matchAll(/Start [D|d]ate:\s*(.*)/g)];
   const studentNameMatches  = [...sectionText.matchAll(/Student [N|n]ame:\s*(.*)/g)];
   const teacherGradeMatches = [...sectionText.matchAll(/Teacher\/Grade:\s*([^\/]+)\/(.*)/gi)];
-  // const comingFromMatches   = [...sectionText.matchAll(/Coming [F|f]rom:\s*(.*)/g)];
   
   for (let j = 0; j < studentNameMatches.length; j++) {
     let rawName = cleanString(studentNameMatches[j][1]);
@@ -371,12 +370,6 @@ function parseSection(sectionText, action) {
       }
     }
 
-    /* let rawComingFrom = comingFromMatches[j] ? cleanString(comingFromMatches[j][1]) : "";
-    let comingFromStatus = "no";
-    if (rawComingFrom && !/^(no\s*where|n\/?a|none|\s*)$/i.test(rawComingFrom)) {
-      comingFromStatus = "yes";
-    } */
-
     let formattedDate = formatDate(rawDate);
     let nameParts = rawName.split(/\s+/);
     let firstName = nameParts.shift() || "";
@@ -390,7 +383,6 @@ function parseSection(sectionText, action) {
           lastName: lastName,
           grade: grade,
           teacher: teacher,
-          // comingFrom: comingFromStatus,
         });
       } else if (action === "delete") {
         deleteStudentRow(firstName, lastName);
@@ -444,7 +436,6 @@ function upsertStudentRow(student) {
     if (student.startDate)  sheet.getRange(existingRowIndex, 1).setValue(student.startDate); // Col 1: Start Date
     if (student.grade)      sheet.getRange(existingRowIndex, 4).setValue(student.grade);     // Col 4: Grade
     if (student.teacher)    sheet.getRange(existingRowIndex, 5).setValue(student.teacher);   // Col 5: Teacher
-    // if (student.comingFrom) sheet.getRange(existingRowIndex, 12).setValue(student.comingFrom);
 
     Logger.log(`Updated existing row #${existingRowIndex} for ${student.firstName} ${student.lastName}`);
   } else {
@@ -461,7 +452,6 @@ function upsertStudentRow(student) {
       'no',
       'no',
       'no',
-      // student.comingFrom,
     ];
 
     // Append student data

@@ -4,6 +4,7 @@
  * @description    GitHub Repo: https://github.com/nh-shaseth/nh-gas
  *                               
  * @description     Notes: 
+ *                    - This script's functionality is based very specifically on the formatting of Jess' update emails, so if that format changes, this script is most definitely going to break.
  *                    - There may be any number of emails assigned to the input label before the script is run.
  *                    - Gmail and Google Sheets need not be open during the execution of this script, given that:
  *                        1.) The input label exists in Gmail and is the same as the "inputLabelName"
@@ -11,14 +12,12 @@
  *                        3.) The Sheet ID and Sheet Name are correctly reflected in this script.
  *                    - Filters in Gmail--if configured correctly--can make labelling automatic!
  *                                        
- *                  Dev Notes:
- *                    - If adding back "Coming From" logic, need to add another Column in Sheet
- *                    - Add in input to make it even more user friendly!! No apps script access needed!!
- *                    - Second "Archive" Sheet to feed old data (after a set period of time)
- *                    - This script's functionality is based very specifically on the formatting of Jess' update emails, so if that format changes, this script is most definitely going to break.
+ *                  Todo:
+ *                    - Add "highlightColor" customization to setup options.
+ *                    - Remove input label completely from setup/script and make it so that the user can choose whether they want to have the parsed emails labeled (output label) or not.
  *                    
  * @author         shaseth
- * @version        v1.4.1
+ * @version        v1.4.2
  */
 
 const globals = PropertiesService.getScriptProperties();

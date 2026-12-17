@@ -461,7 +461,7 @@ function upsertStudentRow(student) {
     // Highlight/border if specified
     const newRowRange = sheet.getRange(sheet.getLastRow(), 1, 1, newRowData.length);
     if (highlightRows) {
-      newRowRange.setBackground(highlightColor); // Light Red 3
+      newRowRange.setBackground(highlightColor);
       Logger.log(`HIGHLIGHTED row for ${student.firstName} ${student.lastName}`);
     }
     if (addBorders) {

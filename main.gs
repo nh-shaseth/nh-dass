@@ -109,7 +109,7 @@ function promptUserConfigSettings() {
   const addBordersChoice = getUserInput(
     'button',
     'Add Borders',
-    'Choose wheter you want to add borders around each entry (First Name, Last Name, Grade, etc.) or keep them with no borders (default setting in Sheets)',
+    'Choose whether you want to add borders around each entry (First Name, Last Name, Grade, etc.) or keep them with no borders (default setting in Sheets)',
     buttons.YES_NO
   ).toString().toLowerCase();
 

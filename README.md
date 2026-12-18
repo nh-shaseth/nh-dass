@@ -1,5 +1,4 @@
 # NH Device Assigning Sheets Script
-
 **Automates the addition and removal of students on the [NH New Student Device Assigning](https://docs.google.com/spreadsheets/d/1IImvtHPcEeLf3RMU0EPMJ73vM8sb2jzlVZ23X_5PydA/edit?gid=1575631158#gid=1575631158) Sheet using data from the official NH student info emails.** This AppsScript Sheets project is designed to create a user-friendly experience for configuring and running the script directly from a Google Sheet.
 
 ## Setup

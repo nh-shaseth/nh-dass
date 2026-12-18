@@ -1,4 +1,4 @@
-# Normandale Hills Device Assigning Sheets Script
+# NH Device Assigning Sheets Script
 
 **An AppsScript Sheets project written to automate the addition/removal of new/leaving students while using the [NH New Student Device Assigning](https://docs.google.com/spreadsheets/d/1IImvtHPcEeLf3RMU0EPMJ73vM8sb2jzlVZ23X_5PydA/edit?gid=1575631158#gid=1575631158) Sheet.** This is designed to create a user-friendly experience for configuring and running the script directly from a Google Sheet.
 

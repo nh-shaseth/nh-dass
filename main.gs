@@ -11,11 +11,6 @@
  *                        2.) Emails are assigned the input label (or else nothing will happen!!)
  *                        3.) The Sheet ID and Sheet Name are correctly reflected in this script.
  *                    - Filters in Gmail--if configured correctly--can make labelling automatic!
- *                                        
- *                  Todo:
- *                    - Add "highlightColor" customization to setup options.
- *                    - Remove input label completely from setup/script and make it so that the user can choose whether they want to have the parsed emails labeled (output label) or not.
- *                    - Add fix for "returning students" email you got in inbox
  *                    
  * @author         shaseth
  * @version        v1.4.2

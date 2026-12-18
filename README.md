@@ -9,8 +9,17 @@ Script may not work as intended if setting up from a new Sheet. Manually setup w
 
 Additional setup is required when setting up this project with a Sheet that is different from the default. One way is by [assigning file functions to buttons](https://support.google.com/docs/thread/26326035?hl=en&msgid=26366917), like is done in the default Sheet. Feel free to customize the Sheet and/or scripts to fit any desired outlook or design. There are also ways to setup the script programatically, which can be configured through additional menus in the Sheet or through macros.
 
+## Notes
+- This script's functionality is based very specifically on the formatting of Jess' update emails, so if that format changes, this script is most definitely going to break.
+- There may be any number of emails assigned to the input label before the script is run.
+- Gmail and Google Sheets need not be open during the execution of this script, given that:
+    1.) The input label exists in Gmail and is the same as the "inputLabelName"
+    2.) Emails are assigned the input label (or else nothing will happen!!)
+    3.) The Sheet ID and Sheet Name are correctly reflected in this script.
+- Filters in Gmail--if configured correctly--can make labelling automatic!
+
 ## Changelog
-Access legacy changelogs [here](./CHANGELOG.md).
+Access legacy changelogs in the [`CHANGELOG.md`](./CHANGELOG.md) file.
 
 ##  Test methods
 To test out different methods, use the test methods in the [`testMain.gs`](./testMain.gs) file.

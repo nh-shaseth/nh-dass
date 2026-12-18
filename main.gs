@@ -1,26 +1,3 @@
-/**
- * @name           New & Leaving Student Automation Script
- * @description    Created for automating the workflow of moving data from "New Students" and "Student Leavers" emails to a Google Sheet
- * @description    GitHub Repo: https://github.com/nh-shaseth/nh-gas
- *                               
- * @description     Notes: 
- *                    - There may be any number of emails assigned to the input label before the script is run.
- *                    - Gmail and Google Sheets need not be open during the execution of this script, given that:
- *                        1.) The input label exists in Gmail and is the same as the "inputLabelName"
- *                        2.) Emails are assigned the input label (or else nothing will happen!!)
- *                        3.) The Sheet ID and Sheet Name are correctly reflected in this script.
- *                    - Filters in Gmail--if configured correctly--can make labelling automatic!
- *                                        
- *                  Dev Notes:
- *                    - If adding back "Coming From" logic, need to add another Column in Sheet
- *                    - Add in input to make it even more user friendly!! No apps script access needed!!
- *                    - Second "Archive" Sheet to feed old data (after a set period of time)
- *                    - This script's functionality is based very specifically on the formatting of Jess' update emails, so if that format changes, this script is most definitely going to break.
- *                    
- * @author         shaseth
- * @version        v1.4.1
- */
-
 const globals = PropertiesService.getScriptProperties();
 
 const dev = true;
@@ -110,7 +87,7 @@ function promptUserConfigSettings() {
   const addBordersChoice = getUserInput(
     'button',
     'Add Borders',
-    'Choose wheter you want to add borders around each entry (First Name, Last Name, Grade, etc.) or keep them with no borders (default setting in Sheets)',
+    'Choose whether you want to add borders around each entry (First Name, Last Name, Grade, etc.) or keep them with no borders (default setting in Sheets)',
     buttons.YES_NO
   ).toString().toLowerCase();
 
@@ -353,7 +330,6 @@ function parseSection(sectionText, action) {
   const startDateMatches    = [...sectionText.matchAll(/Start [D|d]ate:\s*(.*)/g)];
   const studentNameMatches  = [...sectionText.matchAll(/Student [N|n]ame:\s*(.*)/g)];
   const teacherGradeMatches = [...sectionText.matchAll(/Teacher\/Grade:\s*([^\/]+)\/(.*)/gi)];
-  // const comingFromMatches   = [...sectionText.matchAll(/Coming [F|f]rom:\s*(.*)/g)];
   
   for (let j = 0; j < studentNameMatches.length; j++) {
     let rawName = cleanString(studentNameMatches[j][1]);
@@ -372,12 +348,6 @@ function parseSection(sectionText, action) {
       }
     }
 
-    /* let rawComingFrom = comingFromMatches[j] ? cleanString(comingFromMatches[j][1]) : "";
-    let comingFromStatus = "no";
-    if (rawComingFrom && !/^(no\s*where|n\/?a|none|\s*)$/i.test(rawComingFrom)) {
-      comingFromStatus = "yes";
-    } */
-
     let formattedDate = formatDate(rawDate);
     let nameParts = rawName.split(/\s+/);
     let firstName = nameParts.shift() || "";
@@ -391,7 +361,6 @@ function parseSection(sectionText, action) {
           lastName: lastName,
           grade: grade,
           teacher: teacher,
-          // comingFrom: comingFromStatus,
         });
       } else if (action === "delete") {
         deleteStudentRow(firstName, lastName);
@@ -445,7 +414,6 @@ function upsertStudentRow(student) {
     if (student.startDate)  sheet.getRange(existingRowIndex, 1).setValue(student.startDate); // Col 1: Start Date
     if (student.grade)      sheet.getRange(existingRowIndex, 4).setValue(student.grade);     // Col 4: Grade
     if (student.teacher)    sheet.getRange(existingRowIndex, 5).setValue(student.teacher);   // Col 5: Teacher
-    // if (student.comingFrom) sheet.getRange(existingRowIndex, 12).setValue(student.comingFrom);
 
     Logger.log(`Updated existing row #${existingRowIndex} for ${student.firstName} ${student.lastName}`);
   } else {
@@ -462,7 +430,6 @@ function upsertStudentRow(student) {
       'no',
       'no',
       'no',
-      // student.comingFrom,
     ];
 
     // Append student data
@@ -472,7 +439,7 @@ function upsertStudentRow(student) {
     // Highlight/border if specified
     const newRowRange = sheet.getRange(sheet.getLastRow(), 1, 1, newRowData.length);
     if (highlightRows) {
-      newRowRange.setBackground(highlightColor); // Light Red 3
+      newRowRange.setBackground(highlightColor);
       Logger.log(`HIGHLIGHTED row for ${student.firstName} ${student.lastName}`);
     }
     if (addBorders) {

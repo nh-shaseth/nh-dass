@@ -1,21 +1,3 @@
-/**
- * @name           nh-dass
- * @description    Created for automating the workflow of moving data from "New Students" and "Student Leavers" emails to a Google Sheet
- * @description    Repo: https://github.com/nh-shaseth/nh-gas
- *                               
- * @description     Notes: 
- *                    - This script's functionality is based very specifically on the formatting of Jess' update emails, so if that format changes, this script is most definitely going to break.
- *                    - There may be any number of emails assigned to the input label before the script is run.
- *                    - Gmail and Google Sheets need not be open during the execution of this script, given that:
- *                        1.) The input label exists in Gmail and is the same as the "inputLabelName"
- *                        2.) Emails are assigned the input label (or else nothing will happen!!)
- *                        3.) The Sheet ID and Sheet Name are correctly reflected in this script.
- *                    - Filters in Gmail--if configured correctly--can make labelling automatic!
- *                    
- * @author         shaseth
- * @version        v1.4.2
- */
-
 const globals = PropertiesService.getScriptProperties();
 
 const dev = true;

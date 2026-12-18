@@ -1,7 +1,7 @@
 /**
- * @name           New & Leaving Student Automation Script
+ * @name           nh-dass
  * @description    Created for automating the workflow of moving data from "New Students" and "Student Leavers" emails to a Google Sheet
- * @description    GitHub Repo: https://github.com/nh-shaseth/nh-gas
+ * @description    Repo: https://github.com/nh-shaseth/nh-gas
  *                               
  * @description     Notes: 
  *                    - This script's functionality is based very specifically on the formatting of Jess' update emails, so if that format changes, this script is most definitely going to break.

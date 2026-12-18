@@ -15,6 +15,7 @@
  *                  Todo:
  *                    - Add "highlightColor" customization to setup options.
  *                    - Remove input label completely from setup/script and make it so that the user can choose whether they want to have the parsed emails labeled (output label) or not.
+ *                    - Add fix for "returning students" email you got in inbox
  *                    
  * @author         shaseth
  * @version        v1.4.2
